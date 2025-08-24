@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creatividad y Didáctica en la Educación del Siglo XXI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .animated-bg {
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .zoom-in {
+            animation: zoomIn 0.6s ease-out;
+        }
+        
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .interactive-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .interactive-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .pulse-icon {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .timeline-item {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            margin: 2rem;
+            animation: zoomIn 0.3s ease-out;
+        }
+        
+        .warning-animation {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .nav-dots {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+        
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 1rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-dot.active {
+            background: #ff6b35;
+            transform: scale(1.5);
+        }
+    </style>
+</head>
+<body class="animated-bg">
+    <!-- Partículas flotantes -->
+    <div class="floating-particles">
+        <div class="particle" style="left: 10%; top: 20%; width: 4px; height: 4px; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 20%; top: 80%; width: 6px; height: 6px; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 60%; top: 30%; width: 3px; height: 3px; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 80%; top: 70%; width: 5px; height: 5px; animation-delay: 3s;"></div>
+        <div class="particle" style="left: 30%; top: 10%; width: 4px; height: 4px; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 70%; top: 90%; width: 6px; height: 6px; animation-delay: 5s;"></div>
+    </div>
+
+    <!-- Navegación por puntos -->
+    <div class="nav-dots">
+        <div class="nav-dot active" onclick="scrollToSection(0)"></div>
+        <div class="nav-dot" onclick="scrollToSection(1)"></div>
+        <div class="nav-dot" onclick="scrollToSection(2)"></div>
+        <div class="nav-dot" onclick="scrollToSection(3)"></div>
+        <div class="nav-dot" onclick="scrollToSection(4)"></div>
+        <div class="nav-dot" onclick="scrollToSection(5)"></div>
+        <div class="nav-dot" onclick="scrollToSection(6)"></div>
+        <div class="nav-dot" onclick="scrollToSection(7)"></div>
+    </div>
+
+    <!-- Sección 1: Introducción -->
+    <section class="section" id="section-0">
+        <div class="text-center max-w-6xl mx-auto">
+            <div class="zoom-in">
+                <h1 class="text-6xl md:text-8xl font-bold text-white mb-8 drop-shadow-2xl">
+                    🌟 Creatividad y Didáctica
+                </h1>
+                <h2 class="text-4xl md:text-6xl font-bold text-orange-300 mb-12 drop-shadow-xl">
+                    en la Educación del Siglo XXI
+                </h2>
+            </div>
+            <div class="slide-in-left delay-500">
+                <p class="text-2xl md:text-3xl text-white font-semibold mb-16 drop-shadow-lg">
+                    💡 Innovar para no desaparecer en la era digital 🌐
+                </p>
+            </div>
+            <div class="flex justify-center space-x-8 mb-16 slide-in-right delay-1000">
+                <span class="text-8xl pulse-icon">📚</span>
+                <span class="text-8xl pulse-icon" style="animation-delay: 0.5s;">💡</span>
+                <span class="text-8xl pulse-icon" style="animation-delay: 1s;">🌐</span>
+            </div>
+            <button onclick="scrollToSection(1)" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-8 rounded-full text-xl transition-all duration-300 transform hover:scale-110 shadow-2xl">
+                🚀 Comenzar Exploración
+            </button>
+        </div>
+    </section>
+
+    <!-- Sección 2: Contexto del Siglo XXI -->
+    <section class="section" id="section-1">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-5xl font-bold text-center text-white mb-16 fade-in">
+                🌍 Contexto del Siglo XXI
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="interactive-card bg-white/10 rounded-3xl p-8 text-center" onclick="openModal('modal-sociedad')">
+                    <div class="text-6xl mb-4 pulse-icon">📊</div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Sociedad de la Información</h3>
+                    <p class="text-gray-200">Haz clic para explorar</p>
+                </div>
+                <div class="interactive-card bg-white/10 rounded-3xl p-8 text-center" onclick="openModal('modal-docente')">
+                    <div class="text-6xl mb-4 pulse-icon" style="animation-delay: 0.5s;">👨‍🏫</div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Rol del Docente</h3>
+                    <p class="text-gray-200">Haz clic para explorar</p>
+                </div>
+                <div class="interactive-card bg-white/10 rounded-3xl p-8 text-center" onclick="openModal('modal-globalizacion')">
+                    <div class="text-6xl mb-4 pulse-icon" style="animation-delay: 1s;">🌐</div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Retos de la Globalización</h3>
+                    <p class="text-gray-200">Haz clic para explorar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 3: Aportes de la Didáctica -->
+    <section class="section" id="section-2">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-5xl font-bold text-center text-white mb-16 fade-in">
+                📚 Aportes de la Didáctica
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="interactive-card bg-blue-500/20 rounded-3xl p-6 text-center" onclick="showDidacticInfo('significativos')">
+                    <div class="text-5xl mb-4 pulse-icon">📖</div>
+                    <h3 class="text-lg font-bold text-white">Aprendizajes Significativos</h3>
+                </div>
+                <div class="interactive-card bg-purple-500/20 rounded-3xl p-6 text-center" onclick="showDidacticInfo('colaborativo')">
+                    <div class="text-5xl mb-4 pulse-icon" style="animation-delay: 0.3s;">🤝</div>
+                    <h3 class="text-lg font-bold text-white">Trabajo Colaborativo</h3>
+                </div>
+                <div class="interactive-card bg-orange-500/20 rounded-3xl p-6 text-center" onclick="showDidacticInfo('curricular')">
+                    <div class="text-5xl mb-4 pulse-icon" style="animation-delay: 0.6s;">🌍</div>
+                    <h3 class="text-lg font-bold text-white">Adaptación Curricular</h3>
+                </div>
+                <div class="interactive-card bg-green-500/20 rounded-3xl p-6 text-center" onclick="showDidacticInfo('cotidiana')">
+                    <div class="text-5xl mb-4 pulse-icon" style="animation-delay: 0.9s;">🏫</div>
+                    <h3 class="text-lg font-bold text-white">Conexión Cotidiana</h3>
+                </div>
+            </div>
+            <div id="didactic-info" class="mt-12 bg-white/10 backdrop-blur-20 rounded-3xl p-8 text-center hidden">
+                <p class="text-xl text-white" id="didactic-text"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 4: Aportes de la Creatividad -->
+    <section class="section" id="section-3">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-5xl font-bold text-center text-white mb-16 fade-in">
+                💡 Aportes de la Creatividad
+            </h2>
+            <div class="relative">
+                <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-orange-400 to-purple-600 rounded-full"></div>
+                <div class="space-y-12">
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8 text-right">
+                            <div class="bg-orange-500/20 backdrop-blur-20 rounded-2xl p-6">
+                                <h3 class="text-2xl font-bold text-white mb-2">🚀 Innovación Pedagógica</h3>
+                                <p class="text-gray-200">Diseño de experiencias educativas únicas y atractivas</p>
+                            </div>
+                        </div>
+                        <div class="w-8 h-8 bg-orange-500 rounded-full border-4 border-white flex-shrink-0 z-10"></div>
+                        <div class="w-1/2 pl-8"></div>
+                    </div>
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8"></div>
+                        <div class="w-8 h-8 bg-purple-500 rounded-full border-4 border-white flex-shrink-0 z-10"></div>
+                        <div class="w-1/2 pl-8">
+                            <div class="bg-purple-500/20 backdrop-blur-20 rounded-2xl p-6">
+                                <h3 class="text-2xl font-bold text-white mb-2">💡 Pensamiento Divergente</h3>
+                                <p class="text-gray-200">Estimula múltiples soluciones y enfoques creativos</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8 text-right">
+                            <div class="bg-blue-500/20 backdrop-blur-20 rounded-2xl p-6">
+                                <h3 class="text-2xl font-bold text-white mb-2">🎲 Metodologías Activas</h3>
+                                <p class="text-gray-200">Proyectos, gamificación y aprendizaje basado en retos</p>
+                            </div>
+                        </div>
+                        <div class="w-8 h-8 bg-blue-500 rounded-full border-4 border-white flex-shrink-0 z-10"></div>
+                        <div class="w-1/2 pl-8"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 5: Rol de la Tecnología -->
+    <section class="section" id="section-4">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-5xl font-bold text-center text-white mb-16 fade-in">
+                🚀 Rol de la Tecnología y las TIC
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="interactive-card bg-white/10 rounded-2xl p-6 flex items-center space-x-4">
+                        <div class="text-4xl pulse-icon">💻</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Aprendizaje Flexible</h3>
+                            <p class="text-gray-200">Entornos personalizados e interactivos</p>
+                        </div>
+                    </div>
+                    <div class="interactive-card bg-white/10 rounded-2xl p-6 flex items-center space-x-4">
+                        <div class="text-4xl pulse-icon" style="animation-delay: 0.3s;">🎯</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Competencias Digitales</h3>
+                            <p class="text-gray-200">Desarrollo de habilidades del siglo XXI</p>
+                        </div>
+                    </div>
+                    <div class="interactive-card bg-white/10 rounded-2xl p-6 flex items-center space-x-4">
+                        <div class="text-4xl pulse-icon" style="animation-delay: 0.6s;">🌍</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Colaboración Global</h3>
+                            <p class="text-gray-200">Conexión sin fronteras geográficas</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-20 rounded-3xl p-8">
+                    <div class="aspect-video rounded-2xl overflow-hidden mb-4">
+                        <iframe 
+                            width="100%" 
+                            height="100%" 
+                            src="https://www.youtube.com/embed/h40pXhuyNRM?si=mjKMiIkVB3dR4jks" 
+                            title="YouTube video player" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            referrerpolicy="strict-origin-when-cross-origin" 
+                            allowfullscreen
+                            class="rounded-2xl">
+                        </iframe>
+                    </div>
+                    <p class="text-gray-200 text-center">Descubre cómo la tecnología transforma el aula</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 6: Riesgos sin Innovación -->
+    <section class="section" id="section-5">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold text-center text-white mb-16 fade-in">
+                ⚠️ Riesgos sin Innovación
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="warning-item bg-red-500/20 backdrop-blur-20 rounded-3xl p-8 border-2 border-red-400/30">
+                    <div class="flex items-center mb-4">
+                        <div class="text-4xl mr-4">📉</div>
+                        <h3 class="text-2xl font-bold text-white">Educación Rezagada</h3>
+                    </div>
+                    <p class="text-gray-200">La educación se queda atrás frente a la realidad social y tecnológica</p>
+                </div>
+                <div class="warning-item bg-red-500/20 backdrop-blur-20 rounded-3xl p-8 border-2 border-red-400/30">
+                    <div class="flex items-center mb-4">
+                        <div class="text-4xl mr-4">🔒</div>
+                        <h3 class="text-2xl font-bold text-white">Métodos Obsoletos</h3>
+                    </div>
+                    <p class="text-gray-200">Se perpetúan metodologías rígidas y desactualizadas</p>
+                </div>
+                <div class="warning-item bg-red-500/20 backdrop-blur-20 rounded-3xl p-8 border-2 border-red-400/30">
+                    <div class="flex items-center mb-4">
+                        <div class="text-4xl mr-4">😴</div>
+                        <h3 class="text-2xl font-bold text-white">Desmotivación Estudiantil</h3>
+                    </div>
+                    <p class="text-gray-200">Los estudiantes pierden interés y engagement en el aprendizaje</p>
+                </div>
+                <div class="warning-item bg-red-500/20 backdrop-blur-20 rounded-3xl p-8 border-2 border-red-400/30">
+                    <div class="flex items-center mb-4">
+                        <div class="text-4xl mr-4">👻</div>
+                        <h3 class="text-2xl font-bold text-white">Docente Irrelevante</h3>
+                    </div>
+                    <p class="text-gray-200">El educador corre el riesgo de volverse obsoleto en la era digital</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 7: Conclusión Inspiradora -->
+    <section class="section" id="section-6">
+        <div class="text-center max-w-6xl mx-auto">
+            <div class="zoom-in">
+                <h2 class="text-4xl md:text-6xl font-bold text-white mb-12 drop-shadow-2xl">
+                    ✨ Transformando la Educación ✨
+                </h2>
+            </div>
+            <div class="bg-white/10 backdrop-blur-20 rounded-3xl p-12 mb-12 border-2 border-orange-400/50">
+                <p class="text-3xl md:text-4xl font-bold text-orange-300 mb-8 leading-relaxed">
+                    "La didáctica enseña, la creatividad innova: 
+                    <span class="text-white">juntas transforman la educación del siglo XXI"</span>
+                </p>
+                <div class="flex justify-center space-x-8 mb-8">
+                    <div class="text-center">
+                        <div class="text-6xl mb-2 pulse-icon">📚</div>
+                        <p class="text-white font-semibold">Didáctica</p>
+                        <p class="text-gray-300">Cómo enseñar</p>
+                    </div>
+                    <div class="text-6xl text-orange-400 flex items-center">+</div>
+                    <div class="text-center">
+                        <div class="text-6xl mb-2 pulse-icon" style="animation-delay: 0.5s;">💡</div>
+                        <p class="text-white font-semibold">Creatividad</p>
+                        <p class="text-gray-300">Cómo innovar</p>
+                    </div>
+                    <div class="text-6xl text-orange-400 flex items-center">=</div>
+                    <div class="text-center">
+                        <div class="text-6xl mb-2 pulse-icon" style="animation-delay: 1s;">🚀</div>
+                        <p class="text-white font-semibold">Transformación</p>
+                        <p class="text-gray-300">Educación XXI</p>
+                    </div>
+                </div>
+            </div>
+            <button onclick="openInspirationalVideo()" class="bg-gradient-to-r from-orange-500 to-purple-600 hover:from-orange-600 hover:to-purple-700 text-white font-bold py-6 px-12 rounded-full text-2xl transition-all duration-300 transform hover:scale-110 shadow-2xl">
+                🎬 Ver Video Inspiracional
+            </button>
+        </div>
+    </section>
+
+    <!-- Sección 8: Créditos -->
+    <section class="section" id="section-7">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold text-white mb-12">👥 Equipo de Trabajo</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="bg-white/10 backdrop-blur-20 rounded-2xl p-6 border-2 border-blue-400/30">
+                    <h3 class="text-blue-300 font-bold text-xl mb-2">Duvan Esteban</h3>
+                    <p class="text-gray-200">Benavides Perdomo</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-20 rounded-2xl p-6 border-2 border-emerald-400/30">
+                    <h3 class="text-emerald-300 font-bold text-xl mb-2">Gustavo Adolfo</h3>
+                    <p class="text-gray-200">Ospina Grajales</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-20 rounded-2xl p-6 border-2 border-purple-400/30">
+                    <h3 class="text-purple-300 font-bold text-xl mb-2">Felipe</h3>
+                    <p class="text-gray-200">Bañol Escobar</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-20 rounded-2xl p-6 border-2 border-pink-400/30">
+                    <h3 class="text-pink-300 font-bold text-xl mb-2">Katherine</h3>
+                    <p class="text-gray-200">Ríos Posso</p>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <div class="bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-xl p-6 border-2 border-blue-400/30">
+                    <p class="text-blue-200 font-bold text-xl">Didáctica del siglo XXI - GRUPO 136</p>
+                </div>
+                <div class="bg-gradient-to-r from-emerald-600/20 to-blue-600/20 rounded-xl p-6 border-2 border-emerald-400/30">
+                    <p class="text-emerald-200 font-semibold text-lg">Facultad de Ciencias Sociales y Educación</p>
+                    <p class="text-white font-bold text-xl mt-2">Universidad de Cartagena</p>
+                </div>
+                <div class="bg-gradient-to-r from-purple-600/20 to-pink-600/20 rounded-xl p-6 border-2 border-purple-400/30">
+                    <p class="text-gray-100 text-lg"><span class="font-bold text-purple-300">Docente:</span> <span class="font-semibold text-white">Catherin Cecilia González Maestre</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modales -->
+    <div id="modal-sociedad" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-3xl font-bold text-white">📊 Sociedad de la Información</h3>
+                <button onclick="closeModal('modal-sociedad')" class="text-white text-3xl hover:text-orange-400">&times;</button>
+            </div>
+            <p class="text-gray-200 text-lg leading-relaxed mb-6">
+                Vivimos en una era donde el conocimiento y la información son los recursos más valiosos. 
+                La educación debe adaptarse a esta realidad, preparando estudiantes capaces de procesar, 
+                analizar y crear conocimiento de manera crítica y creativa.
+            </p>
+            <div class="flex justify-center">
+                <button onclick="closeModal('modal-sociedad')" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-full">
+                    Entendido ✓
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-docente" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-3xl font-bold text-white">👨‍🏫 Rol del Docente</h3>
+                <button onclick="closeModal('modal-docente')" class="text-white text-3xl hover:text-orange-400">&times;</button>
+            </div>
+            <p class="text-gray-200 text-lg leading-relaxed mb-6">
+                El docente del siglo XXI ya no es solo un transmisor de información, sino un mediador, 
+                facilitador y guía del aprendizaje. Su rol es inspirar, motivar y acompañar a los 
+                estudiantes en su proceso de construcción del conocimiento.
+            </p>
+            <div class="flex justify-center">
+                <button onclick="closeModal('modal-docente')" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-full">
+                    Entendido ✓
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-globalizacion" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-3xl font-bold text-white">🌐 Retos de la Globalización</h3>
+                <button onclick="closeModal('modal-globalizacion')" class="text-white text-3xl hover:text-orange-400">&times;</button>
+            </div>
+            <p class="text-gray-200 text-lg leading-relaxed mb-6">
+                La globalización presenta desafíos únicos: diversidad cultural, competencia internacional, 
+                y la necesidad de formar ciudadanos globales. La educación debe preparar estudiantes 
+                para un mundo interconectado y multicultural.
+            </p>
+            <div class="flex justify-center">
+                <button onclick="closeModal('modal-globalizacion')" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-full">
+                    Entendido ✓
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navegación suave entre secciones
+        function scrollToSection(index) {
+            const section = document.getElementById(`section-${index}`);
+            section.scrollIntoView({ behavior: 'smooth' });
+            
+            // Actualizar navegación
+            document.querySelectorAll('.nav-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        // Detectar sección visible
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.section');
+            const scrollPos = window.scrollY + window.innerHeight / 2;
+            
+            sections.forEach((section, index) => {
+                const top = section.offsetTop;
+                const bottom = top + section.offsetHeight;
+                
+                if (scrollPos >= top && scrollPos <= bottom) {
+                    document.querySelectorAll('.nav-dot').forEach((dot, i) => {
+                        dot.classList.toggle('active', i === index);
+                    });
+                }
+            });
+
+            // Animar elementos de la línea de tiempo
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            timelineItems.forEach(item => {
+                const rect = item.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8) {
+                    item.classList.add('visible');
+                }
+            });
+
+            // Animar elementos de advertencia
+            const warningItems = document.querySelectorAll('.warning-item');
+            warningItems.forEach((item, index) => {
+                const rect = item.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8) {
+                    setTimeout(() => {
+                        item.classList.add('warning-animation');
+                    }, index * 200);
+                }
+            });
+        });
+
+        // Funciones de modal
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Información didáctica
+        const didacticTexts = {
+            significativos: "Conecta el nuevo conocimiento con experiencias previas del estudiante, creando aprendizajes duraderos y relevantes.",
+            colaborativo: "Fomenta el trabajo en equipo, la comunicación efectiva y el aprendizaje entre pares.",
+            curricular: "Adapta los contenidos y metodologías a las necesidades del contexto y los estudiantes.",
+            cotidiana: "Vincula el aprendizaje académico con situaciones reales y aplicaciones prácticas."
+        };
+
+        function showDidacticInfo(type) {
+            const infoDiv = document.getElementById('didactic-info');
+            const textElement = document.getElementById('didactic-text');
+            
+            textElement.textContent = didacticTexts[type];
+            infoDiv.classList.remove('hidden');
+            infoDiv.classList.add('fade-in');
+        }
+
+
+
+        // Función para video inspiracional
+        function openInspirationalVideo() {
+            // Crear modal para el video inspiracional
+            const modal = document.createElement('div');
+            modal.className = 'modal active';
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width: 900px;">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-3xl font-bold text-white">🎬 Video Inspiracional</h3>
+                        <button onclick="this.closest('.modal').remove()" class="text-white text-3xl hover:text-orange-400">&times;</button>
+                    </div>
+                    <div class="aspect-video rounded-2xl overflow-hidden mb-4">
+                        <iframe 
+                            width="100%" 
+                            height="100%" 
+                            src="https://www.youtube.com/embed/a9lkEKBaj0w?si=2jij70MluY9i9MXe" 
+                            title="YouTube video player" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            referrerpolicy="strict-origin-when-cross-origin" 
+                            allowfullscreen
+                            class="rounded-2xl">
+                        </iframe>
+                    </div>
+                    <p class="text-gray-200 text-center text-lg">
+                        🌟 Un mensaje inspirador sobre la transformación educativa
+                    </p>
+                    <div class="flex justify-center mt-6">
+                        <button onclick="this.closest('.modal').remove()" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-full">
+                            Cerrar ✓
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Efectos de partículas adicionales
+        function createFloatingIcon() {
+            const icons = ['📚', '💡', '🌟', '🚀', '🎯', '🌍', '💻', '🎨'];
+            const icon = document.createElement('div');
+            icon.textContent = icons[Math.floor(Math.random() * icons.length)];
+            icon.style.position = 'fixed';
+            icon.style.fontSize = '2rem';
+            icon.style.left = Math.random() * 100 + 'vw';
+            icon.style.top = '100vh';
+            icon.style.pointerEvents = 'none';
+            icon.style.zIndex = '1';
+            icon.style.opacity = '0.3';
+            
+            document.body.appendChild(icon);
+            
+            const animation = icon.animate([
+                { transform: 'translateY(0px) rotate(0deg)', opacity: 0.3 },
+                { transform: 'translateY(-100vh) rotate(360deg)', opacity: 0 }
+            ], {
+                duration: Math.random() * 6000 + 4000,
+                easing: 'linear'
+            });
+            
+            animation.onfinish = () => icon.remove();
+        }
+
+        // Crear íconos flotantes periódicamente
+        setInterval(createFloatingIcon, 3000);
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animar entrada inicial
+            setTimeout(() => {
+                document.querySelector('#section-0 .zoom-in').style.animation = 'zoomIn 1s ease-out';
+            }, 500);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'973f03590558fa30',t:'MTc1NTk5ODI3OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
